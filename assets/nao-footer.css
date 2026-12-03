@@ -2,7 +2,7 @@
   Nao landing footer — one single footer, only for /nao/ and /es/nao/.
   Replaces the old "Take Nao with you" block + shared site footer stack.
   Reuses the shared footer classes (lk-site-end, lk-end-group, lk-end-bottom),
-  so colors, light/dark inversion, socials, language switch and cookies stay identical.
+  so colors, light/dark inversion, socials, and language switch stay identical.
 */
 
 /* Surface: sits directly under the last Nao section, tighter than the shared footer. */
