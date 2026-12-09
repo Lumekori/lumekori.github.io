@@ -104,7 +104,7 @@ a.preview-social-icon:hover{transform:translateY(-2px);opacity:.73}
 }
 
 
-/* Inverted Aurora footer: the same palette as the Studio background, without a second canvas.
+/* Inverted Aurora footer: the original shared effect; gradients provide a non-script fallback.
    Variables follow explicit preferences; when absent, use the page's existing default. */
 :root{
   --lmk-footer-base:#0b1220;--lmk-footer-glow-a:rgba(37,126,110,.29);
@@ -113,7 +113,7 @@ a.preview-social-icon:hover{transform:translateY(-2px);opacity:.73}
   --lmk-footer-rule:rgba(232,236,243,.18);--lmk-footer-control:#1c2a3b;
   --lmk-footer-menu:#182437;--lmk-footer-hover:#29394c;--lmk-footer-cta:#eef1f4;
   --lmk-footer-cta-ink:#0e1726;--lmk-footer-mark:invert(1);--lmk-footer-accent:#aab1ff;
-  --lmk-footer-scheme:dark;
+  --lmk-footer-scheme:dark;--lmk-footer-glow-opacity:.75;--lmk-footer-stop-c:72%;--lmk-footer-stop-d:72%;
 }
 :root[data-theme="dark"],:root.lmk-games-page:not([data-theme="light"]){
   --lmk-footer-base:#eef1f4;--lmk-footer-glow-a:rgba(172,225,204,.33);
@@ -122,7 +122,7 @@ a.preview-social-icon:hover{transform:translateY(-2px);opacity:.73}
   --lmk-footer-rule:rgba(14,23,38,.17);--lmk-footer-control:#e6ebf1;
   --lmk-footer-menu:#f9fbfd;--lmk-footer-hover:#dbe3ec;--lmk-footer-cta:#0e1726;
   --lmk-footer-cta-ink:#eef1f4;--lmk-footer-mark:none;--lmk-footer-accent:#2f3bba;
-  --lmk-footer-scheme:light;
+  --lmk-footer-scheme:light;--lmk-footer-glow-opacity:.9;--lmk-footer-stop-c:71%;--lmk-footer-stop-d:70%;
 }
 @media(prefers-color-scheme:dark){
  :root:not([data-theme="light"]){
@@ -132,11 +132,11 @@ a.preview-social-icon:hover{transform:translateY(-2px);opacity:.73}
   --lmk-footer-rule:rgba(14,23,38,.17);--lmk-footer-control:#e6ebf1;
   --lmk-footer-menu:#f9fbfd;--lmk-footer-hover:#dbe3ec;--lmk-footer-cta:#0e1726;
   --lmk-footer-cta-ink:#eef1f4;--lmk-footer-mark:none;--lmk-footer-accent:#2f3bba;
-  --lmk-footer-scheme:light;
+  --lmk-footer-scheme:light;--lmk-footer-glow-opacity:.9;--lmk-footer-stop-c:71%;--lmk-footer-stop-d:70%;
  }
 }
 /* Two root pseudo-classes intentionally outrank older page-local important colors.
-   Use static gradients so the footer adds no animation loop, layout work, or requests. */
+   The original effect overlays these gradients when its shared renderer is available. */
 :root:root .lk-site-end{
   background:radial-gradient(ellipse at 5% 85%,var(--lmk-footer-glow-a),transparent 70%),
     radial-gradient(ellipse at 88% 5%,var(--lmk-footer-glow-b),transparent 72%),
