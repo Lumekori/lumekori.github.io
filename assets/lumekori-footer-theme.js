@@ -10,7 +10,7 @@
       if(saved==="dark"||saved==="light")root.dataset.theme=saved;
     }catch(e){}
     const currentlyDark=()=>root.dataset.theme==="dark"||
-      (!root.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
+      (!root.dataset.theme&&(root.classList.contains("lmk-games-page")||matchMedia("(prefers-color-scheme: dark)").matches));
     const sync=()=>buttons.forEach(button=>{
       const isDark=currentlyDark();
       button.setAttribute("aria-pressed",String(isDark));
