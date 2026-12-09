@@ -108,3 +108,10 @@ html.lmk-games-page #lmk-bg-controls button[aria-pressed="true"]{background:#f3f
 
 /* Selector removed site-wide: fallback for previously cached or external markup. */
 #lmk-bg-controls{display:none!important}
+
+/* Same compositing as the original homepage: the fixed Aurora layer paints over
+   the footer surface. Interior pages must not put the footer above that layer.
+   Keep page-specific main backgrounds, palette, and animation unchanged. */
+html[data-lmk-background="aurora"] body > .lk-site-end{
+  position:static!important;z-index:auto!important;
+}
