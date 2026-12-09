@@ -216,9 +216,12 @@ function typeTo(set,txt,step,sound,alive){return new Promise(function(res){var i
 
 /* Hero: líneas de ruido que se alinean en una sola cuando Nao responde */
 var cv=$('#cv'),g=cv.getContext('2d'),hero=$('#hero'),rule=$('#rule'),W,H,N=15,calm=.98,target=.98,turb=0,tt=0,vis=true,px=-999,ink,acc;
-function cols(){var s=getComputedStyle(document.documentElement);ink=s.getPropertyValue('--ink').trim();acc=s.getPropertyValue('--acc').trim()}
+/* Use Killa's scoped palette, not the surrounding Studio theme. */
+function cols(){var s=getComputedStyle(cv);ink=s.getPropertyValue('--ink').trim();acc=s.getPropertyValue('--acc').trim()}
 function size(){var d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);cols()}
 addEventListener('resize',size);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',cols);size();
+/* Manual theme changes need not resize the canvas or change the OS preference. */
+new MutationObserver(cols).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 if('ResizeObserver'in window)new ResizeObserver(size).observe(cv);
 if('IntersectionObserver'in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(hero);
 hero.addEventListener('pointermove',function(e){px=e.clientX-cv.getBoundingClientRect().left});hero.addEventListener('pointerleave',function(){px=-999});
