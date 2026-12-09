@@ -104,64 +104,46 @@ a.preview-social-icon:hover{transform:translateY(-2px);opacity:.73}
 }
 
 
-/* Inverted Aurora footer: the same palette as the Studio background, without a second canvas.
-   Variables follow explicit preferences; when absent, use the page's existing default. */
-:root{
-  --lmk-footer-base:#0b1220;--lmk-footer-glow-a:rgba(37,126,110,.29);
-  --lmk-footer-glow-b:rgba(112,74,174,.31);--lmk-footer-glow-c:rgba(40,91,167,.37);
-  --lmk-footer-ink:#e8ecf3;--lmk-footer-link:#d7dfe9;--lmk-footer-muted:#aebacc;
-  --lmk-footer-rule:rgba(232,236,243,.18);--lmk-footer-control:#1c2a3b;
-  --lmk-footer-menu:#182437;--lmk-footer-hover:#29394c;--lmk-footer-cta:#eef1f4;
-  --lmk-footer-cta-ink:#0e1726;--lmk-footer-mark:invert(1);--lmk-footer-accent:#aab1ff;
-  --lmk-footer-scheme:dark;
+/* Inverted footer in dark site theme: legible light surface instead of forced black. */
+html[data-theme="dark"] .lk-site-end{
+  background:#f4f4f0!important;
+  color:#111214!important;
 }
-:root[data-theme="dark"],:root.lmk-games-page:not([data-theme="light"]){
-  --lmk-footer-base:#eef1f4;--lmk-footer-glow-a:rgba(172,225,204,.33);
-  --lmk-footer-glow-b:rgba(224,198,251,.37);--lmk-footer-glow-c:rgba(159,209,250,.40);
-  --lmk-footer-ink:#0e1726;--lmk-footer-link:#343f51;--lmk-footer-muted:#4f5b70;
-  --lmk-footer-rule:rgba(14,23,38,.17);--lmk-footer-control:#e6ebf1;
-  --lmk-footer-menu:#f9fbfd;--lmk-footer-hover:#dbe3ec;--lmk-footer-cta:#0e1726;
-  --lmk-footer-cta-ink:#eef1f4;--lmk-footer-mark:none;--lmk-footer-accent:#2f3bba;
-  --lmk-footer-scheme:light;
+html[data-theme="dark"] .lk-site-end .lk-end-title{color:#111214!important}
+html[data-theme="dark"] .lk-site-end .lk-end-intro{color:#62676f!important}
+html[data-theme="dark"] .lk-site-end .lk-end-cta{
+  background:#111214!important;
+  color:#fff!important;
 }
-@media(prefers-color-scheme:dark){
- :root:not([data-theme="light"]){
-  --lmk-footer-base:#eef1f4;--lmk-footer-glow-a:rgba(172,225,204,.33);
-  --lmk-footer-glow-b:rgba(224,198,251,.37);--lmk-footer-glow-c:rgba(159,209,250,.40);
-  --lmk-footer-ink:#0e1726;--lmk-footer-link:#343f51;--lmk-footer-muted:#4f5b70;
-  --lmk-footer-rule:rgba(14,23,38,.17);--lmk-footer-control:#e6ebf1;
-  --lmk-footer-menu:#f9fbfd;--lmk-footer-hover:#dbe3ec;--lmk-footer-cta:#0e1726;
-  --lmk-footer-cta-ink:#eef1f4;--lmk-footer-mark:none;--lmk-footer-accent:#2f3bba;
-  --lmk-footer-scheme:light;
- }
+html[data-theme="dark"] .lk-site-end .lk-end-label{color:#7b8088!important}
+html[data-theme="dark"] .lk-site-end .lk-end-group a{color:#34373d!important}
+html[data-theme="dark"] .lk-site-end .lk-end-group a:hover{color:#000!important}
+html[data-theme="dark"] .lk-end-bottom.preview-footer-bottom{
+  border-top-color:rgba(16,17,20,.16)!important;
+  color:#111214!important;
 }
-/* Two root pseudo-classes intentionally outrank older page-local important colors.
-   Use static gradients so the footer adds no animation loop, layout work, or requests. */
-:root:root .lk-site-end{
-  background:radial-gradient(ellipse at 5% 85%,var(--lmk-footer-glow-a),transparent 70%),
-    radial-gradient(ellipse at 88% 5%,var(--lmk-footer-glow-b),transparent 72%),
-    radial-gradient(ellipse at 45% 0%,var(--lmk-footer-glow-c),transparent 70%),
-    var(--lmk-footer-base)!important;
-  color:var(--lmk-footer-ink)!important;color-scheme:var(--lmk-footer-scheme);
-  position:relative;z-index:1;
+html[data-theme="dark"] .preview-social-icon{color:#111214!important}
+html[data-theme="dark"] .preview-meta{color:#111214!important}
+html[data-theme="dark"] .preview-lang{color:#111214!important}
+html[data-theme="dark"] .preview-lang summary{
+  background:#e6e7e4!important;
+  color:#111214!important;
+  box-shadow:inset 0 0 0 1px rgba(16,17,20,.08)!important;
 }
-:root:root .lk-site-end :is(.lk-end-title,.lk-nao-title,.preview-social-icon,.preview-meta,.preview-lang,.lk-end-bottom strong){color:var(--lmk-footer-ink)!important}
-:root:root .lk-site-end :is(.lk-end-intro,.lk-end-label,.lk-nao-note,.preview-region){color:var(--lmk-footer-muted)!important}
-:root:root .lk-site-end :is(.lk-end-group a,.lk-end-social a){color:var(--lmk-footer-link)!important}
-:root:root .lk-site-end :is(.lk-end-group a,.lk-end-social a):hover{color:var(--lmk-footer-ink)!important}
-:root:root .lk-site-end .lk-end-cta{background:var(--lmk-footer-cta)!important;color:var(--lmk-footer-cta-ink)!important}
-:root:root .lk-site-end .lk-end-bottom{border-top-color:var(--lmk-footer-rule)!important;color:var(--lmk-footer-muted)!important}
-:root:root .lk-site-end .lk-end-bottom.preview-footer-bottom{color:var(--lmk-footer-ink)!important}
-:root:root .lk-site-end .preview-lang summary{background:var(--lmk-footer-control)!important;color:var(--lmk-footer-ink)!important;box-shadow:inset 0 0 0 1px var(--lmk-footer-rule)!important}
-:root:root .lk-site-end .preview-chevron{stroke:var(--lmk-footer-ink)!important}
-:root:root .lk-site-end .preview-language-menu{background:var(--lmk-footer-menu)!important;border-color:var(--lmk-footer-rule)!important}
-:root:root .lk-site-end .preview-language-menu :is(a,span){color:var(--lmk-footer-ink)!important}
-:root:root .lk-site-end .preview-language-menu :is(a:hover,.preview-current-language){background:var(--lmk-footer-hover)!important;color:var(--lmk-footer-ink)!important}
-:root:root .lk-site-end .lk-nao-mark{filter:var(--lmk-footer-mark)}
-:root:root .lk-site-end .lk-nao-band{border-bottom-color:var(--lmk-footer-rule)}
-:root:root .lk-site-end .lk-nao-try{color:var(--lmk-footer-ink);border-color:var(--lmk-footer-rule)}
-:root:root .lk-site-end .lk-nao-try svg{color:var(--lmk-footer-accent)}
-:root:root .lk-site-end .lk-nao-try:hover{background:var(--lmk-footer-hover);border-color:var(--lmk-footer-link)}
+html[data-theme="dark"] .preview-region{color:#60666e!important}
+html[data-theme="dark"] .preview-chevron{stroke:#111214!important}
+html[data-theme="dark"] .preview-language-menu{
+  background:#fff!important;
+  border-color:#d3d5d1!important;
+  box-shadow:0 15px 32px rgba(0,0,0,.1)!important;
+}
+html[data-theme="dark"] .preview-language-menu a,
+html[data-theme="dark"] .preview-language-menu span{color:#111214!important}
+html[data-theme="dark"] .preview-language-menu a:hover{background:#e9eae7!important}
+html[data-theme="dark"] .preview-language-menu .preview-current-language{
+  background:#eeeeeb!important;
+  color:#111214!important;
+}
 
 /* Compact, accessible appearance control for all Studio and Games footer variants. */
 .lk-site-end .preview-meta .lmk-footer-theme-switch{
