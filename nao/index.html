@@ -274,7 +274,7 @@ panel.classList.remove('go');void panel.offsetWidth;panel.classList.add('go');fq
 await delay(500);if(id!==fid)return;Snd.receive();fa.classList.add('typing');
 var d=await typeTo(function(v){fa.textContent=v},answerFor(FEATS[i][2]),2,false,function(){return id===fid});if(d)fa.classList.remove('typing')}
 FEATS.forEach(function(f,i){var b=document.createElement('button');b.type='button';b.className='tab';b.setAttribute('aria-pressed','false');b.innerHTML='<b>'+f[0]+'</b><span>'+f[1]+'</span>';b.addEventListener('click',function(){pick(i)});$('#tabs').appendChild(b);tabs.push(b)});
-once(panel,function(){pick(0)},.4);
+once(panel,function(){if(fid===0)pick(0)},.4);
 
 /* Aparición puntual de titulares de sección */
 var rv=[].slice.call(document.querySelectorAll('.rv'));
