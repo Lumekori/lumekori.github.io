@@ -59,8 +59,13 @@ g.globalAlpha=1}
 requestAnimationFrame(frame);
 
 var inp=$('#q'),ans=$('#ans'),busy=false,used=false;
+function fitQuestion(){inp.style.height='auto';inp.style.height=inp.scrollHeight+'px'}
+inp.addEventListener('input',fitQuestion);
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(!busy)$('#ask').requestSubmit()}});
+window.addEventListener('resize',fitQuestion);
+document.fonts.ready.then(fitQuestion);
 async function ask(q,viaType){if(busy||!q)return;busy=true;inp.readOnly=true;ans.textContent='';
-if(viaType){inp.value='';await typeTo(function(v){inp.value=v},q,1,true)}else inp.value=q;
+if(viaType){inp.value='';await typeTo(function(v){inp.value=v;fitQuestion()},q,1,true)}else inp.value=q;fitQuestion();
 Snd.send();await delay(300);target=0;tt=1;Snd.think();await delay(1000);
 target=1;tt=0;Snd.resolve();await delay(700);
 Snd.receive();ans.classList.add('typing');await typeTo(function(v){ans.textContent=v},answerFor(q),2,false);ans.classList.remove('typing');
