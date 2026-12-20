@@ -62,8 +62,8 @@ html[data-theme=dark] #lk-sheet,html.lmk-games-page:not([data-theme=light]) #lk-
 #lk-sheet .links a{min-height:44px;font-size:17px;font-weight:500;color:var(--dim);letter-spacing:-.025em}
 #lk-sheet .links a[aria-current]{text-decoration:underline;text-underline-offset:5px}
 #lk-sheet .links svg{width:16px}
-#lk-sheet .ask{margin-top:16px;border-radius:40px;background:var(--tone);padding:9px 14px;font-size:16px;letter-spacing:-.035em;font-weight:500;gap:15px}
-#lk-sheet .ask svg:first-child{width:33px;height:37px}
+html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40px;background:var(--tone);padding:9px 14px;font-size:16px;letter-spacing:-.035em;font-weight:500;gap:15px}
+#lk-sheet .ask svg:first-child{color:var(--ink);opacity:1;width:33px;height:37px}
 #lk-sheet .ask svg:last-child{margin-left:auto;background:var(--ink);color:var(--paper);padding:7px;border-radius:50%;width:34px;height:34px}
 @media(prefers-reduced-motion:no-preference){
   #lk-sheet[open] nav{animation:lkRise .42s cubic-bezier(.2,.85,.18,1)}
@@ -125,6 +125,12 @@ html[data-theme=dark] #lk-sheet,html.lmk-games-page:not([data-theme=light]) #lk-
     alba.href = 'https://alba.lumekori.dev/';
     alba.className = 'ask';
     alba.innerHTML = '<svg viewBox="0 0 40 44" fill="currentColor" aria-hidden="true"><path d="M2 23C5 11 12 2 21 2C30 2 31 13 37 11Q40 11 36 15C25 24 12 16 2 23Z"/><g class="arms"><path d="M12 21Q3 32 13 36Q11 32 16 21ZM18 21C11 34 24 33 19 43C32 36 22 29 23 21ZM25 21Q30 28 28 35Q37 29 29 20Z"/><path d="M8 23Q2 29 3 33M31 19Q37 25 37 29" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></g></svg>'+label('Hablar con Alba','Chat with Alba')+arrow;
+    function setDestination(){
+      const group=Math.max(0,folds.findIndex(b=>!b.nextElementSibling.hidden));
+      const theme=getComputedStyle(dialog).colorScheme==='dark'?'dark':'light';
+      alba.href='https://alba.lumekori.dev/#lk-'+theme+'-'+group+'-'+location.pathname;
+    }
+    alba.addEventListener('click',setDestination);
     nav.append(alba);
     document.body.append(dialog);
     let closing = null, start = null;
@@ -168,6 +174,7 @@ html[data-theme=dark] #lk-sheet,html.lmk-games-page:not([data-theme=light]) #lk-
     toggle.addEventListener('click', () => {
       if (dialog.open) return dismiss();
       dialog.showModal();
+      setDestination();
       nav.scrollTop=0;
       toggle.setAttribute('aria-expanded','true');
       document.documentElement.classList.add('lk-sheet-open');
@@ -181,6 +188,12 @@ html[data-theme=dark] #lk-sheet,html.lmk-games-page:not([data-theme=light]) #lk-
     window.addEventListener('pageshow',sync);
     window.addEventListener('resize',sync,{passive:true});
     sync();
+    const returnMenu=/^#lk-menu-([012])$/.exec(location.hash);
+    if(returnMenu && mobile.matches){
+      history.replaceState(history.state,'',location.pathname+location.search);
+      expand(Number(returnMenu[1]));
+      toggle.click();
+    }
   }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
