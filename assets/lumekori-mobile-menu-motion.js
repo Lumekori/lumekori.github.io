@@ -1,66 +1,187 @@
-/* Lumekori shared mobile navigation entrance/exit animation.
-   Does not change links, page navigation, theme, auth or background animations. */
-(()=>{"use strict";
- if(window.__lmkMobileMenuMotion)return;
- window.__lmkMobileMenuMotion=true;
- const init=()=>{
-   const toggle=document.getElementById("site-menu-toggle");
-   const panel=document.getElementById("mobile-site-menu");
-   if(!toggle||!panel)return;
-   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-   let opened=!panel.hidden,run=null,items=[];
-   const cancel=()=>{
-     if(run){run.cancel();run=null}
-     for(const a of items)a.cancel();
-     items=[];
-   };
-   const setState=on=>{
-     opened=on;
-     toggle.setAttribute("aria-expanded",String(on));
-     panel.inert=!on;
-   };
-   const show=()=>{
-     if(opened)return;
-     cancel();
-     panel.hidden=false;setState(true);
-     if(reduced.matches||!panel.animate)return;
-     const a=panel.animate([
-       {opacity:0,transform:"translate3d(0,-12px,0) scale(.965)"},
-       {opacity:1,transform:"translate3d(0,0,0) scale(1)"}
-     ],{duration:290,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
-     run=a;
-     a.onfinish=()=>{if(run===a){run=null;a.cancel()}};
-     panel.querySelectorAll("a").forEach((link,i)=>{
-       const effect=link.animate([
-         {opacity:0,transform:"translate3d(0,-6px,0)"},
-         {opacity:1,transform:"translate3d(0,0,0)"}
-       ],{duration:205,delay:40+Math.min(i,12)*17,easing:"cubic-bezier(.2,.8,.2,1)",fill:"both"});
-       items.push(effect);
-       effect.onfinish=()=>effect.cancel();
-     });
-   };
-   const hide=(instant=false)=>{
-     if(!opened)return;
-     cancel();setState(false);
-     if(instant||reduced.matches||!panel.animate){panel.hidden=true;return}
-     const a=panel.animate([
-       {opacity:1,transform:"translate3d(0,0,0) scale(1)"},
-       {opacity:0,transform:"translate3d(0,-8px,0) scale(.975)"}
-     ],{duration:190,easing:"cubic-bezier(.4,0,.8,.3)",fill:"both"});
-     run=a;
-     a.onfinish=()=>{if(run===a){panel.hidden=true;run=null;a.cancel()}};
-   };
-   panel.inert=panel.hidden;
-   toggle.addEventListener("click",()=>opened?hide():show());
-   panel.addEventListener("click",e=>{if(e.target.closest("a"))hide()});
-   document.addEventListener("pointerdown",e=>{
-     if(opened&&!panel.contains(e.target)&&!toggle.contains(e.target))hide()
-   });
-   document.addEventListener("keydown",e=>{
-     if(e.key==="Escape"&&opened){hide();toggle.focus()}
-   });
-   addEventListener("resize",()=>{if(innerWidth>1140)hide(true)},{passive:true});
- };
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
- else init();
+/* Lumekori · shared mobile navigation. Preserve page-specific links. */
+(() => {
+  'use strict';
+  function init() {
+    const toggle = document.getElementById('site-menu-toggle');
+    const source = document.getElementById('mobile-site-menu');
+    if (!toggle || !source || document.getElementById('lk-sheet')) return;
+    const es = document.documentElement.lang.startsWith('es');
+    const label = (a,b) => es ? a : b;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const mobile = matchMedia('(max-width:1140px)');
+    const links = Array.from(source.querySelectorAll('a[href]'));
+    // Games also keeps its project anchors and Studio link.
+    const base = es ? '/es/' : '/';
+    if (location.pathname === base+'games/') {
+      for (const [route,name] of [['nao/','Killa'],['games/','Lumekori Games'],['support/',label('Soporte','Support')]]) {
+        if (links.some(a=>a.pathname===base+route && !a.hash)) continue;
+        const link=document.createElement('a');
+        link.href=base+route;
+        link.textContent=name;
+        links.push(link);
+      }
+    }
+    const dialog = document.createElement('dialog');
+    if (!links.length || !dialog.showModal) {
+      toggle.addEventListener('click', () => {
+        source.hidden = !source.hidden;
+        toggle.setAttribute('aria-expanded', String(!source.hidden));
+      });
+      return;
+    }
+    const style = document.createElement('style');
+    style.textContent = `
+@media(max-width:1140px){
+  html.lk-mobile-ready #alba-widget-root{display:none!important}
+}
+html.lk-sheet-open,html.lk-sheet-open body{overflow:hidden!important}
+#lk-sheet{
+  --paper:#f9fafb;--ink:#101827;--dim:#556073;--rule:#dce0e5;--tone:#eef1f4;
+  padding:0;border:0;margin:0;position:fixed;inset:0;width:100%;max-width:none;
+  height:100%;height:100dvh;max-height:none;background:transparent;color:var(--ink);
+  font:400 16px/1.4 system-ui,sans-serif;overflow:hidden;color-scheme:light;
+}
+html[data-theme=dark] #lk-sheet,html.lmk-games-page:not([data-theme=light]) #lk-sheet{
+  --paper:#10151d;--ink:#f7f9ff;--rule:#313844;--dim:#a7b0c1;--tone:#1c2430;color-scheme:dark
+}
+#lk-sheet::backdrop{background:rgb(16 22 34 / 23%);backdrop-filter:blur(4px)}
+#lk-sheet[open]{display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+#lk-sheet *{box-sizing:border-box}
+#lk-sheet [hidden]{display:none!important}
+#lk-sheet :is(button,a){display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;background:none;border:0;border-radius:0;font:inherit;color:inherit;text-decoration:none;text-align:left;width:100%;padding:0;margin:0}
+#lk-sheet :is(button,a):focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#lk-sheet :is(button,a):active{opacity:.7}
+#lk-sheet svg{flex:none;width:19px;height:19px}
+#lk-sheet .exit{align-self:flex-end;border-radius:50%;background:var(--paper);margin:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;width:44px;height:44px;flex:none;justify-content:center}
+#lk-sheet nav{position:static;display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:min(100%,540px);background:var(--paper);border-radius:26px 26px 0 0;padding:0 20px max(24px,env(safe-area-inset-bottom));color:var(--ink)}
+#lk-sheet .grip{height:30px;justify-content:center;touch-action:none}
+#lk-sheet .grip:before{content:'';width:38px;height:4px;background:var(--rule);border-radius:5px}
+#lk-sheet .fold{border-top:1px solid var(--rule);min-height:60px;font-size:21px;letter-spacing:-.04em;font-weight:550}
+#lk-sheet .fold[aria-expanded=true] svg{transform:rotate(180deg)}
+#lk-sheet .links{padding:0 0 12px}
+#lk-sheet .links a{min-height:44px;font-size:17px;font-weight:500;color:var(--dim);letter-spacing:-.025em}
+#lk-sheet .links a[aria-current]{text-decoration:underline;text-underline-offset:5px}
+#lk-sheet .links svg{width:16px}
+#lk-sheet .ask{margin-top:16px;border-radius:40px;background:var(--tone);padding:9px 14px;font-size:16px;letter-spacing:-.035em;font-weight:500;gap:15px}
+#lk-sheet .ask svg:first-child{width:33px;height:37px}
+#lk-sheet .ask svg:last-child{margin-left:auto;background:var(--ink);color:var(--paper);padding:7px;border-radius:50%;width:34px;height:34px}
+@media(prefers-reduced-motion:no-preference){
+  #lk-sheet[open] nav{animation:lkRise .42s cubic-bezier(.2,.85,.18,1)}
+  #lk-sheet[open]::backdrop,#lk-sheet .links{animation:lkAppear .24s ease-out}
+  #lk-sheet .fold svg{transition:transform .22s}
+  #lk-sheet .ask svg:first-child{animation:lkFloat 4s ease-in-out infinite}
+  #lk-sheet .ask .arms{transform-origin:20px 18px;animation:lkDrift 3.6s ease-in-out infinite}
+}
+@keyframes lkRise{from{transform:translateY(100%)}}
+@keyframes lkAppear{from{opacity:0}}
+@keyframes lkFloat{50%{transform:translateY(-1.5px) rotate(-4deg)}}
+@keyframes lkDrift{50%{transform:skewX(9deg) scaleY(.93)}}
+`;
+    document.head.append(style);
+    dialog.id = 'lk-sheet';
+    const title = label('Menú','Menu');
+    dialog.setAttribute('aria-label', title);
+    const closeText = label('Cerrar menú','Close menu');
+    const icon = d => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+    const arrow = icon('M5 12h14m-6-6 6 6-6 6');
+    dialog.innerHTML = '<button type="button" class="exit" autofocus>'+icon('M6 6l12 12M6 18L18 6')+'</button><nav><button type="button" class="grip"></button></nav>';
+    const nav = dialog.querySelector('nav');
+    nav.setAttribute('aria-label', title);
+    const grip = nav.querySelector('.grip');
+    const folds = [];
+    const groups = [label('Explorar','Explore'),label('Productos y juegos','Products and games'),'Lumekori'];
+    function expand(index) {
+      folds.forEach((button,i) => {
+        button.setAttribute('aria-expanded', String(i===index));
+        button.nextElementSibling.hidden = i!==index;
+      });
+    }
+    groups.forEach((name,index) => {
+      const list = document.createElement('div');
+      list.id = 'lk-links-'+index;
+      list.className = 'links';
+      for (const link of links) {
+        const group = link.hash ? 0 : /\/(about|support|contact)\/?$/.test(link.pathname) ? 2 : 1;
+        if (group !== index) continue;
+        const item = link.cloneNode(true);
+        item.removeAttribute('id');
+        item.insertAdjacentHTML('beforeend',arrow);
+        if (!link.hash && location.pathname===link.pathname) item.setAttribute('aria-current','page');
+        list.append(item);
+      }
+      if (!list.childElementCount) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'fold';
+      button.setAttribute('aria-controls',list.id);
+      button.innerHTML = name + icon('M6 9l6 6 6-6');
+      button.onclick = () => expand(list.hidden ? folds.indexOf(button) : -1);
+      folds.push(button);
+      nav.append(button,list);
+    });
+    expand(0);
+    // A normal link opens the live service. No embedded chat or session handoff.
+    const alba = document.createElement('a');
+    alba.href = 'https://alba.lumekori.dev/';
+    alba.className = 'ask';
+    alba.innerHTML = '<svg viewBox="0 0 40 44" fill="currentColor" aria-hidden="true"><path d="M2 23C5 11 12 2 21 2C30 2 31 13 37 11Q40 11 36 15C25 24 12 16 2 23Z"/><g class="arms"><path d="M12 21Q3 32 13 36Q11 32 16 21ZM18 21C11 34 24 33 19 43C32 36 22 29 23 21ZM25 21Q30 28 28 35Q37 29 29 20Z"/><path d="M8 23Q2 29 3 33M31 19Q37 25 37 29" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></g></svg>'+label('Hablar con Alba','Chat with Alba')+arrow;
+    nav.append(alba);
+    document.body.append(dialog);
+    let closing = null, start = null;
+    function finish() {
+      if (closing) closing.cancel();
+      closing = null;
+      start = null;
+      nav.style.transform = '';
+      document.documentElement.classList.remove('lk-sheet-open');
+      toggle.setAttribute('aria-expanded','false');
+      if (dialog.open) dialog.close();
+    }
+    function dismiss() {
+      if (closing || !dialog.open) return;
+      if (reduced.matches || !nav.animate) return finish();
+      closing = nav.animate([{transform:getComputedStyle(nav).transform},{transform:'translateY(100%)'}],
+        {duration:220,easing:'cubic-bezier(.4,0,.8,.3)'});
+      closing.onfinish = finish;
+    }
+    for (const button of [grip,dialog.querySelector('.exit')]) {
+      button.setAttribute('aria-label', closeText);
+      button.onclick = dismiss;
+    }
+    grip.onpointerdown = e => {start=e.clientY; grip.setPointerCapture(e.pointerId)};
+    grip.onpointermove = e => {
+      if (start!==null && !reduced.matches) nav.style.transform='translateY('+Math.max(0,e.clientY-start)+'px)';
+    };
+    grip.onpointerup = e => {
+      if (start!==null && e.clientY-start>60) dismiss();
+      else nav.style.transform='';
+      start=null;
+    };
+    grip.onpointercancel = () => {start=null; nav.style.transform=''};
+    dialog.addEventListener('click', e => {
+      if (e.target===dialog) dismiss();
+      if (e.target.closest('a')) finish();
+    });
+    dialog.addEventListener('cancel', e => {e.preventDefault();dismiss()});
+    toggle.setAttribute('aria-controls',dialog.id);
+    toggle.setAttribute('aria-haspopup','dialog');
+    toggle.addEventListener('click', () => {
+      if (dialog.open) return dismiss();
+      dialog.showModal();
+      nav.scrollTop=0;
+      toggle.setAttribute('aria-expanded','true');
+      document.documentElement.classList.add('lk-sheet-open');
+    });
+    function sync() {
+      const active = mobile.matches && toggle.getClientRects().length>0;
+      document.documentElement.classList.toggle('lk-mobile-ready',active);
+      if (!active && dialog.open) finish();
+    }
+    window.addEventListener('pagehide',finish);
+    window.addEventListener('pageshow',sync);
+    window.addEventListener('resize',sync,{passive:true});
+    sync();
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
 })();
