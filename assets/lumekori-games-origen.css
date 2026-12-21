@@ -1,0 +1,57 @@
+#lines{color:#101721;background:#fafaf8;--ink:#101721;--rule:#1718192b;--soft:#eeefed;font:400 17px/1.55 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.019em;color-scheme:light}
+#lines .width{width:min(86%,1280px);margin:auto}
+#lines section{padding:clamp(78px,8vw,140px) 0;scroll-margin-top:62px}
+#lines #inicio{padding:0}
+#lines #inicio>.width,#lines .pair{display:grid}
+#lines .pair{grid-template-columns:1fr 1.15fr;gap:9%}
+#lines :is(h1,h2,h3,p){font-family:inherit;margin:0;max-width:none}
+#lines :is(h1,h2,h3){font-weight:500;letter-spacing:-.065em;line-height:1.03}
+#lines h2{font-size:clamp(39px,4.4vw,72px);text-wrap:balance}
+#lines p{color:#515866;max-width:37em}
+#lines a{color:inherit;display:inline-flex;gap:14px;align-items:center;text-decoration:none;padding:8px 0;border-bottom:1px solid;font-size:16px}
+#lines :is(a,summary):hover{color:#304d88}
+#lines .label{font-size:14px;color:#525967;margin-bottom:26px}
+#lines .label:before{display:inline-block;content:'';width:24px;height:1px;background:currentColor;margin:0 12px 4px 0}
+#lines .reading p{font-size:clamp(22px,2.1vw,33px);line-height:1.3;color:inherit;letter-spacing:-.04em}
+#lines details{border-top:1px solid var(--rule)}
+#lines details:last-child{border-bottom:1px solid var(--rule)}
+#lines summary{display:flex;align-items:center;gap:20px;list-style:none;cursor:pointer}
+#lines summary::-webkit-details-marker{display:none}
+#lines summary:after{content:'+';font:24px Arial}
+#lines details[open] summary:after{content:'−'}
+#lines details p{margin:0 0 22px}
+#lines .phases article{display:flex;gap:6%;padding:30px 0;border-top:1px solid var(--rule)}
+#lines .phases small{font:14px monospace}
+#lines #universo{border-top:1px solid var(--rule)}
+#lines #contacto a{margin-top:24px}
+#lines.Origen #inicio>.width{min-height:auto;padding:clamp(70px,10vh,150px) 0 clamp(48px,7vh,105px);grid-template-columns:68% 28%;gap:4%;align-items:end}
+#lines.Origen h1{font-size:clamp(50px,6.03vw,95px);letter-spacing:-.074em;line-height:1.02;text-wrap:initial}
+#lines.Origen #inicio p{margin:0 0 18px;font-size:clamp(17px,1.3vw,21px)}
+#lines.Origen .scene{position:relative;overflow:hidden;isolation:isolate;background:#c4d8e9}
+#lines.Origen :is(#inicio,#universo) canvas{width:100%;height:100%;margin:0;display:block;object-fit:cover;object-position:66% center;image-rendering:pixelated;aspect-ratio:auto}
+#lines.Origen #inicio .scene{height:clamp(320px,29vw,650px)}
+#lines.Origen #ramas{background:#fafaf8}
+#lines.Origen #ramas>.width>.pair{margin-bottom:60px}
+#lines.Origen #ramas summary{justify-content:flex-start;font-size:clamp(28px,3vw,49px);letter-spacing:-.05em;padding:24px 0}
+#lines.Origen summary em{font:14px monospace;width:7%;letter-spacing:0;color:var(--sub)}
+#lines.Origen summary:after{margin-left:auto}
+#lines.Origen details .pair{padding:0 0 20px}
+#lines.Origen #universo .width{display:block}
+#lines.Origen .triO{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;margin-top:50px}
+#lines.Origen :is(.triO,.phases) h3{font-size:clamp(26px,2.4vw,38px);margin-bottom:18px;letter-spacing:-.045em}
+#lines.Origen #proceso{background:var(--soft)}
+@media(max-width:900px){
+#lines.Origen #inicio>.width,#lines.Origen .pair,#lines.Origen .triO{display:block}
+#lines.Origen #inicio>.width{padding:56px 0 38px}
+#lines.Origen #inicio p{margin:24px 0 12px}
+#lines.Origen h1{font-size:clamp(42px,9.2vw,75px)}
+#lines.Origen #inicio .scene{height:310px}
+#lines.Origen .triO>div+div,#lines.Origen .pair>div+div{margin-top:32px}
+#lines.Origen #ramas>.width>.pair{margin-bottom:28px}
+}
+@media(max-width:480px){#lines.Origen h1{font-size:11.7vw}#lines.Origen :is(#inicio,#universo) canvas{object-position:72% center}}
+
+@media(max-width:900px){#lines section{padding:68px 0}#lines .width{width:89%}#lines .pair>div+div{margin-top:30px}}
+@media(max-width:480px){#lines.Origen #inicio canvas{object-position:70% center}#lines h2{font-size:10vw}}
+@media(prefers-reduced-motion:no-preference){#lines #inicio>.width{animation:gamesIn .65s ease-out}@keyframes gamesIn{from{opacity:0;transform:translateY(10px)}}}
+#lines + .lk-site-end{margin-top:0}
