@@ -118,3 +118,33 @@ document.addEventListener('visibilitychange',sync);
 window.addEventListener('pageshow',sync);
 window.addEventListener('pagehide',()=>{clearInterval(timer);timer=null;clearTimeout(lightTimer)});
 })();
+;(()=>{
+  if(!window.IntersectionObserver || !window.matchMedia) return;
+  const motion=window.matchMedia('(max-width:900px) and (prefers-reduced-motion:no-preference)');
+  const seen=new WeakSet(), active=new Set();
+  let observer;
+  function sync(){
+    observer?.disconnect();
+    active.forEach(a=>a.cancel());
+    if(!motion.matches) return;
+    observer=new IntersectionObserver((entries,io)=>{
+      if(io!==observer || !motion.matches) return;
+      let index=0;
+      for(const {target,isIntersecting,boundingClientRect} of entries){
+        if(!isIntersecting) continue;
+        io.unobserve(target);
+        seen.add(target);
+        if(!target.animate || boundingClientRect.top < innerHeight*.55) continue;
+        const a=target.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
+          {duration:440,delay:Math.min(index++,3)*45,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'});
+        active.add(a);
+        a.onfinish=a.oncancel=()=>active.delete(a);
+      }
+    },{rootMargin:'0px 0px 12px 0px'});
+    document.querySelectorAll('#lines > section:not(#inicio) :is(.label,h2,.reading,details,.triO>div,.phases article), #lines #contacto a').forEach(el=>{
+      if(!seen.has(el)) observer.observe(el);
+    });
+  }
+  motion.addEventListener?.('change',sync);
+  sync();
+})();

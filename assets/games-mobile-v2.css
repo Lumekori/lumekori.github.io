@@ -50,3 +50,15 @@ body:has(.gm-big) #lines{z-index:10000}
 #lines.Origen .phases article{gap:22px;padding:23px 0}
 @media(max-width:365px){#lines.Origen #inicio .actions a{padding:10px 13px;font-size:13px}#lines .tag{font-size:13px}#lines .tag b{font-size:11px}}
 }
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  @keyframes gmRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes gmLight{from{opacity:0}to{opacity:1}}
+  #lines #inicio .gm-copy :is(.tag,h1,.lead,.actions){
+    animation:gmRise .54s cubic-bezier(.2,.75,.25,1) backwards;
+  }
+  #lines #inicio .gm-copy h1{animation-delay:60ms}
+  #lines #inicio .gm-copy .lead{animation-delay:120ms}
+  #lines #inicio .gm-copy .actions{animation-delay:180ms}
+  #lines #games-scene{animation:gmLight .65s ease-out 140ms backwards}
+  #lines #ramas details[open]>.pair{animation:gmRise .32s ease-out backwards}
+}
