@@ -48,8 +48,6 @@ html[data-theme=dark] #lk-sheet,html.lmk-games-page:not([data-theme=light]) #lk-
   --paper:#10151d;--ink:#f7f9ff;--rule:#313844;--dim:#a7b0c1;--tone:#1c2430;color-scheme:dark
 }
 #lk-sheet::backdrop{background:rgb(16 22 34 / 23%);backdrop-filter:blur(4px)}
-#lk-sheet.lk-return::backdrop{background:transparent;backdrop-filter:none}
-#lk-sheet .ask[aria-busy=true]{opacity:.6}
 #lk-sheet[open]{display:flex;flex-direction:column;justify-content:space-between;align-items:center}
 #lk-sheet *{box-sizing:border-box}
 #lk-sheet [hidden]{display:none!important}
@@ -160,87 +158,12 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
       const theme=getComputedStyle(dialog).colorScheme==='dark'?'dark':'light';
       alba.href='https://alba.lumekori.dev/#lk-'+theme+'-'+group+'-'+location.pathname;
     }
-    let frame=null, timer, ready=false, leaving=false, opening;
-    const exit=dialog.querySelector('.exit');
-    function fitFrame(){
-      if(!frame)return;
-      const v=window.visualViewport;
-      frame.style.height=(v && v.scale===1?v.height:innerHeight)+'px';
-      frame.style.top=(v && v.scale===1?v.offsetTop:0)+'px';
-    }
-    function clearFrame(){
-      clearTimeout(timer);
-      frame?.remove();
-      frame=null;
-      ready=leaving=false;
-      nav.inert=exit.inert=false;
-      alba.removeAttribute('aria-busy');
-    }
-    function returnToPage(menu,fromHistory=false){
-      if(!frame || leaving)return;
-      leaving=true;
-      if(!fromHistory && history.state?.lkAlbaSheet)history.back();
-      const done=()=>{
-        clearFrame();
-        if(menu)alba.focus({preventScroll:true});
-        else finish();
-      };
-      if(!ready || reduced.matches || !frame.animate)return done();
-      const clip=getComputedStyle(frame).clipPath;
-      opening?.cancel();
-      if(!menu){
-        nav.style.visibility='hidden';
-        exit.style.visibility='hidden';
-        dialog.classList.add('lk-return');
-      }
-      frame.animate([{clipPath:clip==='none'?'inset(0 round 0px)':clip,opacity:1},
-        {clipPath:menu?'inset(90% 5% 2% round 32px)':'inset(5% 3% 0 round 26px)',opacity:0}],
-        {duration:menu?395:285,easing:'cubic-bezier(.38,0,.2,1)',fill:'forwards'}).finished.then(done,()=>{});
-    }
-    window.addEventListener('popstate',()=>{if(frame&&!history.state?.lkAlbaSheet)returnToPage(true,true)});
-    window.visualViewport?.addEventListener('resize',fitFrame);
-    window.visualViewport?.addEventListener('scroll',fitFrame);
-    window.addEventListener('message',e=>{
-      if(!frame || e.source!==frame.contentWindow || e.origin!=='https://alba.lumekori.dev' || e.data?.type!=='lumekori-alba-v1')return;
-      const action=e.data.action;
-      if(action==='ready'&&!ready){
-        clearTimeout(timer);
-        ready=true;
-        alba.removeAttribute('aria-busy');
-        nav.inert=exit.inert=true;
-        history.pushState({...history.state,lkAlbaSheet:true},'',location.href);
-        frame.style.visibility='visible';
-        fitFrame();
-        if(frame.animate&&!reduced.matches)opening=frame.animate([
-          {clipPath:'inset(90% 5% 2% round 32px)'},{clipPath:'inset(0 round 0px)'}
-        ],{duration:585,easing:'cubic-bezier(.2,.8,.22,1)'});
-        frame.focus({preventScroll:true});
-      }else if(ready && (action==='menu'||action==='close'))returnToPage(action==='menu');
-    });
-    alba.addEventListener('click',e=>{
-      setDestination();
-      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!mobile.matches||location.origin!=='https://lumekori.dev')return;
-      e.preventDefault();
-      if(frame)return;
-      const url=new URL(alba.href);
-      url.search='?sheet=1';
-      frame=document.createElement('iframe');
-      frame.title='Alba';
-      frame.referrerPolicy='origin';
-      frame.style.cssText='position:absolute;left:0;width:100%;border:0;visibility:hidden;z-index:5;background:#f9fafb';
-      frame.src=url.href;
-      fitFrame();
-      alba.setAttribute('aria-busy','true');
-      dialog.append(frame);
-      timer=setTimeout(()=>{clearFrame();location.assign(alba.href)},7000);
-    });
+    // Keep Alba a native link, including for modified clicks and slow connections.
+    alba.addEventListener('click',setDestination);
     nav.append(alba);
     document.body.append(dialog);
     let closing = null, start = null;
     function finish() {
-      clearFrame();
-      nav.style.visibility=exit.style.visibility='';
-      dialog.classList.remove('lk-return');
       entrance?.cancel();
       if (closing) closing.cancel();
       closing = null;
@@ -251,7 +174,7 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
       if (dialog.open) dialog.close();
     }
     function dismiss() {
-      if(frame)return returnToPage(true);
+
       if (closing || !dialog.open) return;
       if (reduced.matches || !nav.animate) return finish();
       const transform=getComputedStyle(nav).transform;
@@ -298,7 +221,7 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
     function sync() {
       const active = mobile.matches && toggle.getClientRects().length>0;
       document.documentElement.classList.toggle('lk-mobile-ready',active);
-      if (!active && dialog.open) finish(); else fitFrame();
+      if (!active && dialog.open) finish();
     }
     window.addEventListener('pagehide',finish);
     window.addEventListener('pageshow',sync);
