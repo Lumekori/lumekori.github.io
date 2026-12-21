@@ -165,7 +165,7 @@ html[data-theme=dark]{--text:var(--tx);--surface:var(--bg);--soft:color-mix(in s
 @media(max-width:1140px){.lmk-site-header .site-nav{display:none}.menu-toggle{display:inline-flex}}
 @media(max-width:600px){.lmk-site-header{padding:10px 4vw;gap:8px}.lmk-site-header .logo span{display:none}.lmk-site-header .lk{height:29px}.lmk-header-actions{gap:6px;margin-left:auto}.lmk-header-actions #tm{padding:7px 12px}#mobile-site-menu{top:calc(62px + env(safe-area-inset-top,0px))}}
 @media(max-width:380px){.lmk-header-actions #tm{padding:7px 10px}.lmk-header-actions .lmk-auth-trigger{min-width:34px;width:34px}}
-</style><script>try{const t=localStorage.getItem("lumekori-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="/assets/lumekori-entry-motion.css?v=1"><script>/* Aurora is the fixed homepage background, independent of light/dark theme and saved legacy choices. */document.documentElement.dataset.lmkBackground="aurora";</script><link rel="stylesheet" href="/assets/lumekori-background-themes.css?v=6"><style>/* Hide the background selector on the homepage without modifying its effects. */
+</style><script>try{const t=localStorage.getItem("lumekori-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="/assets/lumekori-entry-motion.css?v=1"><script>/* Aurora is the fixed homepage background, independent of light/dark theme and saved legacy choices. */document.documentElement.dataset.lmkBackground="aurora";</script><link rel="stylesheet" href="/assets/lumekori-background-themes.css?v=8"><style>/* Hide the background selector on the homepage without modifying its effects. */
 #lmk-bg-controls{display:none!important}
 </style><style>
 /* The original functional theme button lives discreetly in the footer. */
@@ -349,6 +349,6 @@ slow=dt>26?slow+1:Math.max(0,slow-1);if(slow>45&&Q>.3){Q*=.8;slow=0;P.length=Mat
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf&&!RM){last=0;raf=requestAnimationFrame(loop)}});
 if(!RM)raf=requestAnimationFrame(loop);
 /* The shared mobile menu script handles animated navigation. */</script>
-<script defer src="/assets/lumekori-entry-motion.js?v=1"></script><script defer src="/assets/lumekori-background-themes.js?v=2"></script><script defer src="/assets/lumekori-mobile-menu-motion.js?v=1"></script><script src="https://alba.lumekori.dev/widget.js?v=9" defer></script>
+<script defer src="/assets/lumekori-entry-motion.js?v=1"></script><script defer src="/assets/lumekori-background-themes.js?v=2"></script><script defer src="/assets/lumekori-mobile-menu-motion.js?v=4"></script><script src="https://alba.lumekori.dev/widget.js?v=9" defer></script>
 </body>
 </html>

@@ -53,7 +53,17 @@ html[data-theme=dark] #lk-sheet,html.lmk-games-page:not([data-theme=light]) #lk-
 #lk-sheet [hidden]{display:none!important}
 #lk-sheet :is(button,a){display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;background:none;border:0;border-radius:0;font:inherit;color:inherit;text-decoration:none;text-align:left;width:100%;padding:0;margin:0}
 #lk-sheet :is(button,a):focus-visible{outline:2px solid currentColor;outline-offset:-3px}
-#lk-sheet :is(button,a):active{opacity:.7}
+#lk-sheet :is(button,a),#lk-sheet :is(button,a) *{
+  -webkit-tap-highlight-color:transparent!important;
+  -webkit-user-select:none;user-select:none;
+}
+#lk-sheet :is(button,a) svg{pointer-events:none}
+#lk-sheet :is(button,a):active{opacity:.82}
+#lk-sheet button.fold:active,#lk-sheet .links a:active{color:var(--ink);background-color:transparent}
+@media(prefers-reduced-motion:no-preference){
+  #lk-sheet :is(button,a){transition:opacity .16s ease,scale .22s ease}
+  #lk-sheet :is(button,a):active{scale:.982}
+}
 #lk-sheet svg{flex:none;width:19px;height:19px}
 #lk-sheet .exit{align-self:flex-end;border-radius:50%;background:var(--paper);margin:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;width:44px;height:44px;flex:none;justify-content:center}
 #lk-sheet nav{position:static;display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain;width:min(100%,540px);background:var(--paper);border-radius:26px 26px 0 0;padding:0 20px max(24px,env(safe-area-inset-bottom));color:var(--ink)}
@@ -72,7 +82,7 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
   #lk-sheet[open]::backdrop{animation:lkAppear .24s ease-out}
   #lk-sheet .links{padding-bottom:0}
   #lk-sheet .links a:last-child{margin-bottom:12px}
-  #lk-sheet .fold svg{transition:transform .22s}
+  #lk-sheet .fold svg{transition:transform .34s cubic-bezier(.22,.7,.24,1)}
   #lk-sheet .ask svg:first-child{animation:lkFloat 4s ease-in-out infinite}
   #lk-sheet .ask .arms{transform-origin:20px 18px;animation:lkDrift 3.6s ease-in-out infinite}
 }
@@ -96,6 +106,17 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
     const groups = [label('Explorar','Explore'),label('Productos y juegos','Products and games'),'Lumekori'];
     let entrance;
     const foldsInFlight = new Map();
+    const rowMotion = new WeakMap();
+    function revealRows(list) {
+      if(reduced.matches || !list.animate) return;
+      Array.from(list.children).forEach((row,i)=>{
+        rowMotion.get(row)?.cancel();
+        rowMotion.set(row,row.animate([
+          {opacity:0,transform:'translateY(7px)'},
+          {opacity:1,transform:'translateY(0)'}
+        ],{duration:290,delay:45+Math.min(i,5)*38,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));
+      });
+    }
     function expand(index) {
       folds.forEach((button,i) => {
         button.setAttribute('aria-expanded', String(i===index));
@@ -113,11 +134,12 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
         const opacity = list.hidden ? 0 : getComputedStyle(list).opacity;
         previous?.cancel();
         list.hidden = false;
+        if(show && !previous) revealRows(list);
         const end = show ? list.scrollHeight : 0;
         const tween = list.animate([
           {height:height+'px',opacity,overflow:'hidden'},
           {height:end+'px',opacity:show?1:0,overflow:'hidden'}
-        ],{duration:300,easing:'cubic-bezier(.22,.72,.24,1)',fill:'both'});
+        ],{duration:380,easing:'cubic-bezier(.22,.72,.24,1)',fill:'both'});
         foldsInFlight.set(list,tween);
         tween.onfinish=()=>{
           if(foldsInFlight.get(list)!==tween) return;
@@ -209,6 +231,7 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
       if (dialog.open) return dismiss();
       dialog.showModal();
       if (nav.animate && !reduced.matches) {
+        folds.forEach(b=>{if(!b.nextElementSibling.hidden) revealRows(b.nextElementSibling)});
         entrance=nav.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],
           {duration:460,easing:'cubic-bezier(.18,.82,.2,1)'});
         alba.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],
