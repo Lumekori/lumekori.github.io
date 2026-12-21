@@ -55,6 +55,26 @@ function build(){
  }
 }
 
+const mq=matchMedia('(max-width:900px)'),es=document.documentElement.lang.startsWith('es');
+const pause=document.querySelector('#pause'),zoom=document.querySelector('#zoom'),scene=canvas.parentElement;
+let stopped=false,large=false;
+function label(){
+ document.querySelector('#light').textContent=(es?['Día','Atardecer','Noche']:['Day','Sunset','Night'])[hour]+(es?' · Hora local':' · Local time');
+ pause.style.display=rm.matches?'none':'grid';
+ pause.setAttribute('aria-label',stopped?(es?'Reanudar paisaje':'Resume scene'):(es?'Pausar paisaje':'Pause scene'));
+ pause.querySelector('path').setAttribute('d',stopped?'M7 4L20 12L7 20Z':'M6 5h4v14H6zm8 0h4v14h-4z')
+}
+function expand(on){
+ large=on;scene.classList.toggle('gm-big',on);
+ zoom.setAttribute('aria-label',on?(es?'Cerrar paisaje':'Close scene'):(es?'Ampliar paisaje':'Expand scene'));
+ zoom.querySelector('path').setAttribute('d',on?'M5 5l14 14M5 19L19 5':'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6');
+ scene.scrollLeft=on?(scene.scrollWidth-scene.clientWidth)*.72:0;
+ document.querySelectorAll('header.lmk-site-header,.gm-copy,#inicio figcaption,#lines>section:not(#inicio),.lk-site-end').forEach(n=>n.inert=on)
+}
+zoom.onclick=()=>expand(!large);
+pause.onclick=()=>{stopped=!stopped;sync()};
+document.addEventListener('keydown',e=>{if(large&&e.key==='Escape')expand(false)});
+mq.addEventListener('change',()=>{if(large)expand(false);stopped=false;sync()});
 let visible=true, timer,lightTimer;
 function paint(t){
 
@@ -76,11 +96,12 @@ function phase(date){
  return h>=6 && h<17 ? 0 : h>=17 && h<19 ? 1 : 2;
 }
 function sync(){
- clearInterval(timer);
+ clearInterval(timer);timer=null;
  clearTimeout(lightTimer);
  if(document.hidden || !visible)return;
  const now=new Date(),next=phase(now);
  if(next!==hour){hour=next;build()}
+ if(mq.matches){label();if(stopped&&!rm.matches)return}
  const frame=()=>paint(rm.matches?0:performance.now()/1000);
  frame();
  if(!rm.matches)timer=setInterval(frame,80);
@@ -95,5 +116,5 @@ if('IntersectionObserver' in window){
 rm.addEventListener('change',sync);
 document.addEventListener('visibilitychange',sync);
 window.addEventListener('pageshow',sync);
-window.addEventListener('pagehide',()=>{clearInterval(timer);clearTimeout(lightTimer)});
+window.addEventListener('pagehide',()=>{clearInterval(timer);timer=null;clearTimeout(lightTimer)});
 })();
