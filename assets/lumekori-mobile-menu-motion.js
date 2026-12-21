@@ -31,6 +31,9 @@
     }
     const style = document.createElement('style');
     style.textContent = `
+@media (max-width:1140px), (any-pointer:coarse){
+  html,html body,html body *{-webkit-tap-highlight-color:rgba(0,0,0,0)!important}
+}
 @media(max-width:1140px){
   html.lk-mobile-ready #alba-widget-root{display:none!important}
 }
@@ -66,13 +69,14 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
 #lk-sheet .ask svg:first-child{color:var(--ink);opacity:1;width:33px;height:37px}
 #lk-sheet .ask svg:last-child{margin-left:auto;background:var(--ink);color:var(--paper);padding:7px;border-radius:50%;width:34px;height:34px}
 @media(prefers-reduced-motion:no-preference){
-  #lk-sheet[open] nav{animation:lkRise .42s cubic-bezier(.2,.85,.18,1)}
-  #lk-sheet[open]::backdrop,#lk-sheet .links{animation:lkAppear .24s ease-out}
+  #lk-sheet[open]::backdrop{animation:lkAppear .24s ease-out}
+  #lk-sheet .links{padding-bottom:0}
+  #lk-sheet .links a:last-child{margin-bottom:12px}
   #lk-sheet .fold svg{transition:transform .22s}
   #lk-sheet .ask svg:first-child{animation:lkFloat 4s ease-in-out infinite}
   #lk-sheet .ask .arms{transform-origin:20px 18px;animation:lkDrift 3.6s ease-in-out infinite}
 }
-@keyframes lkRise{from{transform:translateY(100%)}}
+
 @keyframes lkAppear{from{opacity:0}}
 @keyframes lkFloat{50%{transform:translateY(-1.5px) rotate(-4deg)}}
 @keyframes lkDrift{50%{transform:skewX(9deg) scaleY(.93)}}
@@ -90,10 +94,37 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
     const grip = nav.querySelector('.grip');
     const folds = [];
     const groups = [label('Explorar','Explore'),label('Productos y juegos','Products and games'),'Lumekori'];
+    let entrance;
+    const foldsInFlight = new Map();
     function expand(index) {
       folds.forEach((button,i) => {
         button.setAttribute('aria-expanded', String(i===index));
-        button.nextElementSibling.hidden = i!==index;
+        const list = button.nextElementSibling;
+        const show = i===index;
+        const previous = foldsInFlight.get(list);
+        if (!previous && list.hidden === !show) return;
+        if (!dialog.open || reduced.matches || !list.animate) {
+          previous?.cancel();
+          foldsInFlight.delete(list);
+          list.hidden = !show;
+          return;
+        }
+        const height = list.hidden ? 0 : list.getBoundingClientRect().height;
+        const opacity = list.hidden ? 0 : getComputedStyle(list).opacity;
+        previous?.cancel();
+        list.hidden = false;
+        const end = show ? list.scrollHeight : 0;
+        const tween = list.animate([
+          {height:height+'px',opacity,overflow:'hidden'},
+          {height:end+'px',opacity:show?1:0,overflow:'hidden'}
+        ],{duration:300,easing:'cubic-bezier(.22,.72,.24,1)',fill:'both'});
+        foldsInFlight.set(list,tween);
+        tween.onfinish=()=>{
+          if(foldsInFlight.get(list)!==tween) return;
+          list.hidden=!show;
+          foldsInFlight.delete(list);
+          tween.cancel();
+        };
       });
     }
     groups.forEach((name,index) => {
@@ -115,7 +146,7 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
       button.className = 'fold';
       button.setAttribute('aria-controls',list.id);
       button.innerHTML = name + icon('M6 9l6 6 6-6');
-      button.onclick = () => expand(list.hidden ? folds.indexOf(button) : -1);
+      button.onclick = () => expand(button.getAttribute('aria-expanded')!=='true' ? folds.indexOf(button) : -1);
       folds.push(button);
       nav.append(button,list);
     });
@@ -126,7 +157,7 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
     alba.className = 'ask';
     alba.innerHTML = '<svg viewBox="0 0 40 44" fill="currentColor" aria-hidden="true"><path d="M2 23C5 11 12 2 21 2C30 2 31 13 37 11Q40 11 36 15C25 24 12 16 2 23Z"/><g class="arms"><path d="M12 21Q3 32 13 36Q11 32 16 21ZM18 21C11 34 24 33 19 43C32 36 22 29 23 21ZM25 21Q30 28 28 35Q37 29 29 20Z"/><path d="M8 23Q2 29 3 33M31 19Q37 25 37 29" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></g></svg>'+label('Hablar con Alba','Chat with Alba')+arrow;
     function setDestination(){
-      const group=Math.max(0,folds.findIndex(b=>!b.nextElementSibling.hidden));
+      const group=Math.max(0,folds.findIndex(b=>b.getAttribute('aria-expanded')==='true'));
       const theme=getComputedStyle(dialog).colorScheme==='dark'?'dark':'light';
       alba.href='https://alba.lumekori.dev/#lk-'+theme+'-'+group+'-'+location.pathname;
     }
@@ -135,6 +166,7 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
     document.body.append(dialog);
     let closing = null, start = null;
     function finish() {
+      entrance?.cancel();
       if (closing) closing.cancel();
       closing = null;
       start = null;
@@ -146,8 +178,10 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
     function dismiss() {
       if (closing || !dialog.open) return;
       if (reduced.matches || !nav.animate) return finish();
-      closing = nav.animate([{transform:getComputedStyle(nav).transform},{transform:'translateY(100%)'}],
-        {duration:220,easing:'cubic-bezier(.4,0,.8,.3)'});
+      const transform=getComputedStyle(nav).transform;
+      entrance?.cancel();
+      closing = nav.animate([{transform},{transform:'translateY(100%)'}],
+        {duration:260,fill:'forwards',easing:'cubic-bezier(.4,0,.8,.3)'});
       closing.onfinish = finish;
     }
     for (const button of [grip,dialog.querySelector('.exit')]) {
@@ -174,6 +208,12 @@ html #lk-sheet a.ask{opacity:1;color:var(--ink);margin-top:16px;border-radius:40
     toggle.addEventListener('click', () => {
       if (dialog.open) return dismiss();
       dialog.showModal();
+      if (nav.animate && !reduced.matches) {
+        entrance=nav.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],
+          {duration:460,easing:'cubic-bezier(.18,.82,.2,1)'});
+        alba.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],
+          {duration:280,delay:155,easing:'ease-out',fill:'backwards'});
+      }
       setDestination();
       nav.scrollTop=0;
       toggle.setAttribute('aria-expanded','true');
