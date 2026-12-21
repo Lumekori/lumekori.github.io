@@ -1,0 +1,49 @@
+/* About · typography and spacing shared with the support pages */
+#about-studio{
+ --page:#fafafa;--fg:#15171c;--soft:#5c616c;--edge:#e0e2e6;
+ background:var(--page);color:var(--fg);isolation:isolate;
+ margin:0;width:100%;max-width:none;padding:0;
+ font:400 18px/1.65 Inter,Arial,sans-serif;letter-spacing:-.021em;
+}
+html[data-theme=dark] #about-studio{--page:#101115;--fg:#f6f7fb;--soft:#b1b5c0;--edge:#34363e}
+#about-studio+.lk-site-end{margin-top:0!important}
+#about-studio .about-wrap{width:min(84%,1290px);margin:0 auto;padding:clamp(76px,7.3vw,142px) 0 clamp(80px,8vw,145px)}
+#about-studio :is(h1,h2,p,strong,a){font-family:inherit;max-width:none;margin:0;color:inherit}
+#about-studio .about-kicker{display:flex;align-items:center;gap:13px;font-size:15px;color:var(--soft);margin-bottom:18px}
+#about-studio .about-kicker:before{content:"";width:22px;height:1px;background:currentColor}
+#about-studio h1{font-size:clamp(60px,6vw,94px);font-weight:500;letter-spacing:-.075em;line-height:1.06;text-wrap:balance}
+#about-studio p{font-size:inherit;line-height:1.68;color:var(--soft);letter-spacing:inherit}
+#about-studio .about-intro{padding:0 0 clamp(58px,5.7vw,96px)}
+#about-studio .about-intro p{margin-top:30px;font-size:clamp(20px,1.45vw,24px);line-height:1.55;letter-spacing:-.03em;max-width:46em;text-wrap:pretty}
+#about-studio .about-row{display:grid;grid-template-columns:minmax(0,36fr) minmax(0,58fr);gap:6%;border-top:1px solid var(--edge);padding:clamp(42px,4vw,68px) 0;align-items:start}
+#about-studio .about-row:last-child{padding-bottom:0}
+#about-studio h2{font-size:clamp(26px,2.1vw,34px);font-weight:500;letter-spacing:-.052em;line-height:1.2;text-wrap:balance}
+#about-studio strong{color:var(--fg);font-weight:600}
+#about-studio .about-links{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--edge);margin-top:26px}
+#about-studio .about-links a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;line-height:1.35;font-size:16px;font-weight:500;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+#about-studio .about-links a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#about-studio .about-links :is(svg,span:last-child){flex:none;transition:transform .24s ease;color:var(--soft)}
+#about-studio .about-links svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){
+ #about-studio .about-links a:hover :is(svg,span:last-child){transform:translateX(4px);color:var(--fg)}
+ #about-studio .about-links a:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media(max-width:1024px){#about-studio .about-wrap{width:90%}}
+@media(max-width:760px){
+ #about-studio{font-size:17px}
+ #about-studio .about-wrap{width:calc(100% - 44px);padding:56px 0 72px}
+ #about-studio .about-row{display:block;padding:34px 0}
+ #about-studio h2{margin-bottom:15px}
+ #about-studio h1{font-size:clamp(40px,11.7vw,68px)}
+ #about-studio .about-intro{padding-bottom:46px}
+ #about-studio .about-intro p{font-size:19px;margin-top:22px}
+ #about-studio .about-links{margin-top:21px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #about-studio .about-intro>*{animation:about-enter .52s cubic-bezier(.22,.72,.22,1) backwards}
+ #about-studio h1{animation-delay:55ms}
+ #about-studio .about-intro p{animation-delay:105ms}
+ #about-studio .about-row:first-of-type{animation:about-enter .52s 140ms backwards}
+ @keyframes about-enter{from{opacity:0;transform:translateY(9px)}}
+}
+@media(prefers-reduced-motion:reduce){#about-studio .about-links :is(svg,span:last-child){transition:none}}
