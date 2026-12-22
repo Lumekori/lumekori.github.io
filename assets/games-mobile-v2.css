@@ -8,8 +8,8 @@ header.lmk-site-header .logo .lk{width:20px;height:28px;fill:#101112!important;c
 header.lmk-site-header .logo .lk use.fv,header.lmk-site-header .logo .lk use.ff{fill:currentColor}
 header.lmk-site-header .logo .lk use.fb{fill:#fafaf8;stroke:#fafaf8}
 html body header.lmk-site-header .gm-studio{display:inline-flex!important;font:500 14px/1.5 Arial,sans-serif;letter-spacing:-.02em;color:#101112;text-decoration:none;padding:8px 15px;border:1px solid #d4d5d3;border-radius:40px;white-space:nowrap}
-html body header.lmk-site-header #site-menu-toggle{display:grid!important;place-items:center;background:transparent!important;color:#101112!important;border:0!important;width:42px;height:44px}
-#site-menu-toggle svg{width:23px}
+html body header.lmk-site-header #site-menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:0;background:transparent!important;color:var(--tx)!important;border:1px solid var(--ln)!important;border-radius:50%;box-sizing:border-box;width:44px;height:44px;flex-shrink:0}
+#site-menu-toggle svg{width:21px;height:21px}
 #lines.Origen{color:#101112;font:400 17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:normal}
 #lines.Origen section{background:#fafaf8;border:none;padding:0 var(--pad);margin:0;scroll-margin-top:72px}
 #lines.Origen section+section{padding-top:54px}#lines.Origen #contacto{padding-bottom:70px}
