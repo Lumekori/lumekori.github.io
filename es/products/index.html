@@ -555,7 +555,7 @@ html:has(#registro dialog[open]){overflow:hidden}
 #registro .list .art6{margin:0}
 
 #products-content{--page7:#0a111e;--rule7:color-mix(in srgb,var(--text) 15%,transparent);background:var(--page7)!important}
-html[data-theme=light] #products-content{--page7:#f9fafb}
+html:not([data-theme="dark"]) #products-content{--page7:#f9fafb}
 #products-content .inside7{width:min(86%,1480px);margin-inline:auto;text-align:left;position:relative;box-sizing:border-box}
 #products-content #registro{padding:clamp(47px,4vw,76px) 0 clamp(62px,5.4vw,100px);margin:0;scroll-margin-top:68px}
 #registro .tools{border-color:var(--rule7);padding-bottom:20px}
@@ -630,7 +630,7 @@ html[data-theme=light] #products-content{--page7:#f9fafb}
 #registro .filters select{font-size:12px}
 #registro .view6{padding-left:0}
 }#products-content{--page7:#0b0d10;--rule7:color-mix(in srgb,var(--text) 14%,transparent);--text:#f0f1f4;--mut:#a8acb5;--pv8-detail:#c0c3c9;--bg:#121419;background:var(--page7)!important}
-html[data-theme="light"] #products-content{--page7:#fafafa;--text:#181a1e;--mut:#62646d;--pv8-detail:#454851;--bg:#fff}
+html:not([data-theme="dark"]) #products-content{--page7:#fafafa;--text:#181a1e;--mut:#62646d;--pv8-detail:#454851;--bg:#fff}
 #products-content .inside7{margin:auto;width:min(84%,1290px)}
 #products-content #registro{padding:clamp(80px,7.6vw,142px) 0 clamp(85px,8vw,150px)}
 #registro .heading9,#registro .right9,#registro .opener9,#registro .label9,#registro .data9,#registro .try9,#registro .more9{display:flex;align-items:center}
