@@ -4,7 +4,9 @@ html body header.lmk-site-header{height:61px!important;background:#fafaf8!import
 html body header.lmk-site-header .logo{margin-right:auto;color:#101112!important}
 header.lmk-site-header .logo span,header.lmk-site-header .site-nav,#lines.Origen #inicio>.width{display:none!important}
 header.lmk-site-header .logo .lk{width:20px;height:28px;fill:#101112!important;color:#101112!important}
-header.lmk-site-header .logo use{fill:#101112!important}
+/* Keep the separator on the header background while the two visible folds draw. */
+header.lmk-site-header .logo .lk use.fv,header.lmk-site-header .logo .lk use.ff{fill:currentColor}
+header.lmk-site-header .logo .lk use.fb{fill:#fafaf8;stroke:#fafaf8}
 html body header.lmk-site-header .gm-studio{display:inline-flex!important;font:500 14px/1.5 Arial,sans-serif;letter-spacing:-.02em;color:#101112;text-decoration:none;padding:8px 15px;border:1px solid #d4d5d3;border-radius:40px;white-space:nowrap}
 html body header.lmk-site-header #site-menu-toggle{display:grid!important;place-items:center;background:transparent!important;color:#101112!important;border:0!important;width:42px;height:44px}
 #site-menu-toggle svg{width:23px}
