@@ -37,7 +37,7 @@ section{padding:12vh 0}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-right:0}
 .w i{display:inline-block;font-style:normal;transform:translateY(108%);animation:up 1s cubic-bezier(.2,.7,.1,1) forwards;animation-delay:var(--d)}
 @keyframes up{to{transform:none}}
-.lead{font-size:1.3rem;color:var(--mu);max-width:34em;margin:0 0 2rem}
+.lead{font-size:1.3rem;color:var(--tx);color:color-mix(in srgb,var(--mu) 58%,var(--tx));max-width:34em;margin:0 0 2rem}
 .btn{display:inline-block;padding:14px 28px;border:1px solid var(--tx);border-radius:999px;font-weight:700;text-decoration:none;margin:0 10px 10px 0;transition:background .3s,color .3s,border-color .3s}
 .btn:hover{background:var(--tx);color:var(--bg)}
 .btn.f{background:var(--tx);color:var(--bg)}.btn.f:hover{background:var(--ac);border-color:var(--ac);color:var(--bg)}
@@ -47,7 +47,7 @@ h2{font-size:clamp(1.9rem,4.4vw,3.2rem);letter-spacing:-.03em;line-height:1.05;m
 .row::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.1,1)}
 .row:hover::after{transform:none}.row:hover{padding-left:2vw}
 .row h3{font-size:clamp(1.9rem,4.8vw,3.8rem);margin:0;letter-spacing:-.035em;line-height:1;font-weight:800}
-.row p{margin:0;color:var(--mu)}.row em{display:block;margin-top:10px;color:var(--tx)}
+.row p{margin:0;color:var(--mu)}#ramas .row p{color:var(--tx);color:color-mix(in srgb,var(--mu) 58%,var(--tx))}.row em{display:block;margin-top:10px;color:var(--tx)}
 #st{font-size:clamp(1.8rem,4.8vw,3.9rem);font-weight:700;line-height:1.14;letter-spacing:-.028em;max-width:21em;margin:0}
 #st span{opacity:.2;transition:opacity .5s}#st span.on{opacity:1}
 .steps{position:relative;padding-left:52px;margin-top:20px;max-width:760px}

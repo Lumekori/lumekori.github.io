@@ -174,7 +174,7 @@ html[data-theme=dark] #help{--page:#101115;--fg:#f6f7fb;--soft:#b1b5c0;--edge:#3
 #help summary::-webkit-details-marker{display:none}
 #help summary:after{content:'';background:linear-gradient(currentColor,currentColor) center/100% 1.3px no-repeat,linear-gradient(currentColor,currentColor) center/1.3px 100% no-repeat;width:16px;height:16px;margin-right:3px;flex:none;transition:transform .24s}
 #help details[open] summary:after{transform:rotate(45deg)}
-#help details p{font-size:16px;line-height:1.65;color:var(--soft);margin:0 24px 20px 0;animation:up .24s}
+#help details p{font-size:16px;line-height:1.65;color:var(--fg);color:color-mix(in srgb,var(--soft) 58%,var(--fg));margin:0 24px 20px 0;animation:up .24s}
 #help details a{font-size:15px;display:inline-block;margin:0 0 20px;text-decoration:underline;text-underline-offset:4px}
 #help #contacto{margin-top:clamp(78px,7.7vw,140px);border-top:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:50px 0 96px;scroll-margin-top:80px}
 #help #contacto h2{margin-bottom:8px}
