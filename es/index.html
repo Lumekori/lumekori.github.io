@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
+<script>/* Apply the explicit saved theme before styles; otherwise keep light. */try{const t=localStorage.getItem("lumekori-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lumekori</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,7 +166,7 @@ html[data-theme=dark]{--text:var(--tx);--surface:var(--bg);--soft:color-mix(in s
 @media(max-width:1140px){.lmk-site-header .site-nav{display:none}.menu-toggle{display:inline-flex}}
 @media(max-width:600px){.lmk-site-header{padding:10px 4vw;gap:8px}.lmk-site-header .logo span{display:none}.lmk-site-header .lk{height:29px}.lmk-header-actions{gap:6px;margin-left:auto}.lmk-header-actions #tm{padding:7px 12px}#mobile-site-menu{top:calc(62px + env(safe-area-inset-top,0px))}}
 @media(max-width:380px){.lmk-header-actions #tm{padding:7px 10px}.lmk-header-actions .lmk-auth-trigger{min-width:34px;width:34px}}
-</style><script>try{const t=localStorage.getItem("lumekori-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script><link rel="stylesheet" href="/assets/lumekori-entry-motion.css?v=1"><script>/* Aurora is the fixed homepage background, independent of light/dark theme and saved legacy choices. */document.documentElement.dataset.lmkBackground="aurora";</script><link rel="stylesheet" href="/assets/lumekori-background-themes.css?v=8"><style>/* Hide the background selector on the homepage without modifying its effects. */
+</style><link rel="stylesheet" href="/assets/lumekori-entry-motion.css?v=1"><script>/* Aurora is the fixed homepage background, independent of light/dark theme and saved legacy choices. */document.documentElement.dataset.lmkBackground="aurora";</script><link rel="stylesheet" href="/assets/lumekori-background-themes.css?v=8"><style>/* Hide the background selector on the homepage without modifying its effects. */
 #lmk-bg-controls{display:none!important}
 </style><style>
 /* The original functional theme button lives discreetly in the footer. */

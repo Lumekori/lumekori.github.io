@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en" class="lmk-claude-ui">
+<html lang="en" class="lmk-claude-ui" data-theme="light">
 <head>
 <meta charset="utf-8">
+<script>/* Apply the explicit saved theme before styles; otherwise keep light. */try{const t=localStorage.getItem("lumekori-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Killa · Clarity in every answer | Lumekori</title>
 <meta name="description" content="Personal assistant for organizing expenses, credit cards and payment dates. Development preview.">
@@ -17,7 +18,7 @@
 <meta property="og:url" content="https://lumekori.dev/nao/">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/lumekori-favicon-512.png">
 
-<script>(()=>{let t=null;try{t=localStorage.getItem("lumekori-theme")}catch(e){}if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark"})();</script><style>
+<style>
 :root{
   --bg:#f4f4f0;--paper:#fbfbf8;--ink:#101114;--muted:#6e7279;--line:#dcded9;
   --soft:#eceee9;--blue:#4d79ff;--violet:#7457ff;--green:#5bffb0;--max:1240px
