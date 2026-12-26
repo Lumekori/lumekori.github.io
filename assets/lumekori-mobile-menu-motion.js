@@ -12,7 +12,7 @@
     // Games also keeps its project anchors and Studio link.
     const base = es ? '/es/' : '/';
     if (location.pathname === base+'games/') {
-      for (const [route,name] of [['nao/','Killa'],['games/','Lumekori Games'],['support/',label('Soporte','Support')]]) {
+      for (const [route,name] of [['nao/','Nao'],['games/','Lumekori Games'],['support/',label('Soporte','Support')]]) {
         if (links.some(a=>a.pathname===base+route && !a.hash)) continue;
         const link=document.createElement('a');
         link.href=base+route;

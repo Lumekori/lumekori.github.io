@@ -29,15 +29,15 @@ var sb=$('#sndBtn');sb.addEventListener('click',function(){Snd.toggle();var o=Sn
 sb.setAttribute('aria-pressed',Snd.isOn());sb.setAttribute('aria-label',Snd.isOn()?'Desactivar sonido':'Activar sonido');
 document.addEventListener('click',function(e){if(e.target.closest('.chip,.tab,.btn,.pill,.again,.nav a'))Snd.click()});
 
-/* Contenido: Killa, datos ficticios */
-var A={"¿cuánto tengo que pagar este mes?":"Según tus registros, tienes US$ 215.90 pendientes. Tu fecha límite de pago es el 22 de diciembre.","¿cuánto gasté el mes pasado?":"Ejemplo de una función en desarrollo: en noviembre registraste gastos por US$ 845.50.","¿y en qué gasté?":"Ejemplo de una función en desarrollo: principalmente en alimentación, transporte y compras para el hogar.","si compro algo por us$ 200 hoy, ¿cuándo tendría que pagarlo?":"Simulación de ejemplo (en desarrollo): la compra correspondería a tu siguiente facturación, con cierre estimado el 25 de diciembre y pago estimado el 22 de enero de 2027. Consulta las fechas oficiales de tu banco.","si compro algo por s/ 200 hoy, ¿cuándo tendría que pagarlo?":"Simulación de ejemplo (en desarrollo): la compra correspondería a tu siguiente facturación, con cierre estimado el 25 de diciembre y pago estimado el 22 de enero de 2027. Consulta las fechas oficiales de tu banco.","¿qué hace diferente a killa?":"Organiza los registros financieros y realiza los cálculos básicos en el dispositivo, sin depender de una IA externa.","¿qué es una fecha de corte?":"Es el día en que el banco cierra un periodo de facturación. Las compras posteriores suelen corresponder al siguiente periodo. Consulta las fechas oficiales de tu banco."};
+/* Contenido: Nao, datos ficticios */
+var A={"¿cuánto tengo que pagar este mes?":"Según tus registros, tienes US$ 215.90 pendientes. Tu fecha límite de pago es el 22 de diciembre.","¿cuánto gasté el mes pasado?":"Ejemplo de una función en desarrollo: en noviembre registraste gastos por US$ 845.50.","¿y en qué gasté?":"Ejemplo de una función en desarrollo: principalmente en alimentación, transporte y compras para el hogar.","si compro algo por us$ 200 hoy, ¿cuándo tendría que pagarlo?":"Simulación de ejemplo (en desarrollo): la compra correspondería a tu siguiente facturación, con cierre estimado el 25 de diciembre y pago estimado el 22 de enero de 2027. Consulta las fechas oficiales de tu banco.","si compro algo por s/ 200 hoy, ¿cuándo tendría que pagarlo?":"Simulación de ejemplo (en desarrollo): la compra correspondería a tu siguiente facturación, con cierre estimado el 25 de diciembre y pago estimado el 22 de enero de 2027. Consulta las fechas oficiales de tu banco.","¿qué hace diferente a nao?":"Organiza los registros financieros y realiza los cálculos básicos en el dispositivo, sin depender de una IA externa.","¿qué es una fecha de corte?":"Es el día en que el banco cierra un periodo de facturación. Las compras posteriores suelen corresponder al siguiente periodo. Consulta las fechas oficiales de tu banco."};
 var CHIPS=["¿Cuánto tengo que pagar este mes?","¿Cuánto gasté el mes pasado?","¿Y en qué gasté?","Si compro algo por US$ 200 hoy, ¿cuándo tendría que pagarlo?"];
-function answerFor(q){var n=q.toLowerCase().trim().replace(/\s+/g,' ');if(Object.prototype.hasOwnProperty.call(A,n))return A[n];if(/^(hola|buenas|hey|hi|hello)/.test(n))return "Hola. ¿En qué te puedo ayudar hoy?";if(/gracias|thank/.test(n))return "Con gusto.";if(/qui[eé]n eres|who are you/.test(n))return "Soy Killa, el asistente personal de Lumekori en desarrollo.";return "Esta es una vista temporal con respuestas de ejemplo. Elige una de las preguntas sugeridas."}
+function answerFor(q){var n=q.toLowerCase().trim().replace(/\s+/g,' ');if(Object.prototype.hasOwnProperty.call(A,n))return A[n];if(/^(hola|buenas|hey|hi|hello)/.test(n))return "Hola. ¿En qué te puedo ayudar hoy?";if(/gracias|thank/.test(n))return "Con gusto.";if(/qui[eé]n eres|who are you/.test(n))return "Soy Nao, el asistente personal de Lumekori en desarrollo.";return "Esta es una vista temporal con respuestas de ejemplo. Elige una de las preguntas sugeridas."}
 function typeTo(set,txt,step,sound,alive){return new Promise(function(res){var i=0;(function n(){if(alive&&!alive())return res(false);i=reduce?txt.length:Math.min(txt.length,i+step);set(txt.slice(0,i));if(sound&&i%3<step)Snd.key();if(i>=txt.length)return res(true);setTimeout(n,sound?55:18)})()})}
 
 /* Hero: líneas de ruido que se alinean en una sola cuando Nao responde */
 var cv=$('#cv'),g=cv.getContext('2d'),hero=$('#hero'),rule=$('#rule'),W,H,N=15,calm=.98,target=.98,turb=0,tt=0,vis=true,px=-999,ink,acc;
-/* Use Killa's scoped palette, not the surrounding Studio theme. */
+/* Use Nao's scoped palette, not the surrounding Studio theme. */
 function cols(){var s=getComputedStyle(cv);ink=s.getPropertyValue('--ink').trim();acc=s.getPropertyValue('--acc').trim()}
 function size(){var d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);cols()}
 addEventListener('resize',size);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',cols);size();
@@ -149,7 +149,7 @@ $('#future').onclick=function(){displayBill(true);Snd.click()};
 $('#towallet').onclick=function(){$('#cartera').hidden=false;displayBill(active===3)};
 $('#backdate').onclick=function(){if(location.hash==='#money')showSection()};
 function chooseScene(n){openGuide(kgTabs.findIndex(t=>Number(t.dataset.idx)===n),false)}
-/* Guía Killa */
+/* Guía Nao */
 var guide=$('#funciones'),show=$('#k-show'),active=-1,kgCurrent=0,currentMonth=5,latePurchase=false;
 var scenes=Array.from(show.querySelectorAll('.k-scene')),kgTabs=Array.from(guide.querySelectorAll('[role=tab]'));
 var meses=['junio','julio','agosto','septiembre','octubre','noviembre'];
@@ -167,7 +167,7 @@ function explain(){
  }else if(active===0)msg='El pago de US$ 215.90 de la tarjeta que termina en 1234 vence el 22 de diciembre.';
  else if(active===3)msg=latePurchase?'La compra del 26 cae después del corte del día 25. El pago de US$ 200 pasaría al 22 de febrero.':'La compra del 6 entra en el corte del 25 de diciembre. El pago de US$ 200 sería el 22 de enero.';
  else if(active===5)msg='Si el corte es el 25 de noviembre, la compra del 21 entra en ese periodo. La del 28 pasa al siguiente.';
- else if(active===4)msg='Para sumar tus gastos del mes, Killa utiliza los importes guardados en tu teléfono sin enviarlos a un servidor.';
+ else if(active===4)msg='Para sumar tus gastos del mes, Nao utiliza los importes guardados en tu teléfono sin enviarlos a un servidor.';
  $('#kg-note').textContent=msg;
 }
 function openGuide(index,click){

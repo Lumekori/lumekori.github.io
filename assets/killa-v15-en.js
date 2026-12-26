@@ -29,15 +29,15 @@ var sb=$('#sndBtn');sb.addEventListener('click',function(){Snd.toggle();var o=Sn
 sb.setAttribute('aria-pressed',Snd.isOn());sb.setAttribute('aria-label',Snd.isOn()?'Mute sound':'Enable sound');
 document.addEventListener('click',function(e){if(e.target.closest('.chip,.tab,.btn,.pill,.again,.nav a'))Snd.click()});
 
-/* Contenido: Killa, datos ficticios */
-var A={"how much do i need to pay this month?":"According to your records, US$ 215.90 is outstanding. Your payment is due on December 22.","how much did i spend last month?":"Example of a feature in development: you recorded US$ 845.50 in expenses in November.","what did i spend it on?":"Example of a feature in development: mainly groceries, transportation and household purchases.","if i spend us$ 200 today, when would i pay?":"Example simulation (in development): this purchase would fall in your next statement, with an estimated closing date of December 25 and payment due January 22, 2027. Check your bank’s official dates.","if i spend s/ 200 today, when would i pay?":"Example simulation (in development): this purchase would fall in your next statement, with an estimated closing date of December 25 and payment due January 22, 2027. Check your bank’s official dates.","what makes killa different?":"It organizes financial records and performs basic calculations on your device, without relying on external AI.","what is a statement closing date?":"It is the date your bank closes a billing period. Later purchases usually fall in the next period. Check your bank’s official dates."};
+/* Contenido: Nao, datos ficticios */
+var A={"how much do i need to pay this month?":"According to your records, US$ 215.90 is outstanding. Your payment is due on December 22.","how much did i spend last month?":"Example of a feature in development: you recorded US$ 845.50 in expenses in November.","what did i spend it on?":"Example of a feature in development: mainly groceries, transportation and household purchases.","if i spend us$ 200 today, when would i pay?":"Example simulation (in development): this purchase would fall in your next statement, with an estimated closing date of December 25 and payment due January 22, 2027. Check your bank’s official dates.","if i spend s/ 200 today, when would i pay?":"Example simulation (in development): this purchase would fall in your next statement, with an estimated closing date of December 25 and payment due January 22, 2027. Check your bank’s official dates.","what makes nao different?":"It organizes financial records and performs basic calculations on your device, without relying on external AI.","what is a statement closing date?":"It is the date your bank closes a billing period. Later purchases usually fall in the next period. Check your bank’s official dates."};
 var CHIPS=["How much do I need to pay this month?","How much did I spend last month?","What did I spend it on?","If I spend US$ 200 today, when would I pay?"];
-function answerFor(q){var n=q.toLowerCase().trim().replace(/\s+/g,' ');if(Object.prototype.hasOwnProperty.call(A,n))return A[n];if(/^(hola|buenas|hey|hi|hello)/.test(n))return "Hi. How can I help today?";if(/gracias|thank/.test(n))return "You are welcome.";if(/qui[eé]n eres|who are you/.test(n))return "I am Killa, Lumekori’s personal assistant in development.";return "This is a temporary preview with sample answers. Choose one of the suggested questions."}
+function answerFor(q){var n=q.toLowerCase().trim().replace(/\s+/g,' ');if(Object.prototype.hasOwnProperty.call(A,n))return A[n];if(/^(hola|buenas|hey|hi|hello)/.test(n))return "Hi. How can I help today?";if(/gracias|thank/.test(n))return "You are welcome.";if(/qui[eé]n eres|who are you/.test(n))return "I am Nao, Lumekori’s personal assistant in development.";return "This is a temporary preview with sample answers. Choose one of the suggested questions."}
 function typeTo(set,txt,step,sound,alive){return new Promise(function(res){var i=0;(function n(){if(alive&&!alive())return res(false);i=reduce?txt.length:Math.min(txt.length,i+step);set(txt.slice(0,i));if(sound&&i%3<step)Snd.key();if(i>=txt.length)return res(true);setTimeout(n,sound?55:18)})()})}
 
 /* Hero: líneas de ruido que se alinean en una sola cuando Nao responde */
 var cv=$('#cv'),g=cv.getContext('2d'),hero=$('#hero'),rule=$('#rule'),W,H,N=15,calm=.98,target=.98,turb=0,tt=0,vis=true,px=-999,ink,acc;
-/* Use Killa's scoped palette, not the surrounding Studio theme. */
+/* Use Nao's scoped palette, not the surrounding Studio theme. */
 function cols(){var s=getComputedStyle(cv);ink=s.getPropertyValue('--ink').trim();acc=s.getPropertyValue('--acc').trim()}
 function size(){var d=Math.min(2,devicePixelRatio||1),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);cols()}
 addEventListener('resize',size);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',cols);size();
@@ -149,7 +149,7 @@ $('#future').onclick=function(){displayBill(true);Snd.click()};
 $('#towallet').onclick=function(){$('#cartera').hidden=false;displayBill(active===3)};
 $('#backdate').onclick=function(){if(location.hash==='#money')showSection()};
 function chooseScene(n){openGuide(kgTabs.findIndex(t=>Number(t.dataset.idx)===n),false)}
-/* Guía Killa */
+/* Guía Nao */
 var guide=$('#funciones'),show=$('#k-show'),active=-1,kgCurrent=0,currentMonth=5,latePurchase=false;
 var scenes=Array.from(show.querySelectorAll('.k-scene')),kgTabs=Array.from(guide.querySelectorAll('[role=tab]'));
 var meses=['June','July','August','September','October','November'];
@@ -167,7 +167,7 @@ function explain(){
  }else if(active===0)msg='The US$ 215.90 payment for the card ending in 1234 is due on December 22.';
  else if(active===3)msg=latePurchase?'The purchase on the 26th falls after the closing date. The US$ 200 would be due on February 22.':'The purchase on the 6th falls before the December 25 closing date. The US$ 200 would be due on January 22.';
  else if(active===5)msg='With a November 25 closing date, the purchase on the 21st falls in this period. The one on the 28th falls in the next.';
- else if(active===4)msg='Killa adds up the amounts stored on your phone without sending them to a server.';
+ else if(active===4)msg='Nao adds up the amounts stored on your phone without sending them to a server.';
  $('#kg-note').textContent=msg;
 }
 function openGuide(index,click){
